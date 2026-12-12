@@ -1,0 +1,7 @@
+# files that must not be uploaded to GitHub
+# .env holds your secret API keys
+.env
+# virtual environment with the installed libraries
+.venv/
+# temporary files created by Python
+__pycache__/

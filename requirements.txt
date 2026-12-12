@@ -1,0 +1,6 @@
+# libraries this project needs. Install with: pip install -r requirements.txt
+firecrawl==4.61.0  # web search and scraping
+groq==1.7.0  # access to the model
+pydantic==2.14.4  # checks the JSON shape
+python-dotenv==1.2.4  # reads the .env file
+streamlit==1.65.0  # web page
