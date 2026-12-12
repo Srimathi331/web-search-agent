@@ -14,7 +14,12 @@ with st.form("ask"):  # group the inputs so nothing runs until the button is cli
     as_json = st.checkbox("Return JSON")  # tick box for JSON output
     submitted = st.form_submit_button("Ask")  # True when the button is clicked
 
-if submitted and question.strip():  # continue only if clicked and the box is not empty
+if submitted and question.strip():
+    st.session_state.count = st.session_state.get("count", 0) + 1  # count this visitor's questions
+    if st.session_state.count > 3:  # allow only 3 per visit
+        st.info("Demo limit reached: 3 questions per visit.")
+        st.stop()  # continue only if clicked and the box is not empty
+        
     try:  # run the code and catch any errors below
         with st.spinner("Working..."):  # show a loading animation
             result = agent(question.strip(), as_json)  # get the answer
