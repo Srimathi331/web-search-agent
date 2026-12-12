@@ -32,7 +32,7 @@ def search_web(question, limit=5, tbs=None):  # limit = number of results, tbs =
         pages.append({  # add this page to the list
             "title": meta.title,  # the page title
             "url": meta.source_url or meta.url,  # the page link, used for citations
-            "text": clean(text)[:6000],  # keep the model input small
+            "text": clean(text)[:3000],  # keep the model input small
         })  # end of this page's details
     return pages  # hand the readable pages back to the caller
 
