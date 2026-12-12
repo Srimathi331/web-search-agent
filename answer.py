@@ -103,8 +103,6 @@ def answer(question, as_json=False, query=None, tbs=None):  # search, then answe
 
 
 def agent(question, as_json=False):  # main entry point: decide whether a search is needed
-    # JSON results always come from the web, so force the search tool
-    forced = {"type": "function", "function": {"name": "search_web"}}  # "you must call search_web"
     response = client.chat.completions.create(  # first model call: search or answer directly
         model=MODEL,  # which model to use
         reasoning_effort="low",  # keep this decision quick
@@ -114,11 +112,13 @@ def agent(question, as_json=False):  # main entry point: decide whether a search
             {"role": "user", "content": question},  # the user's question
         ],  # end of messages
         tools=[SEARCH_TOOL],  # tools the model is allowed to use
-        tool_choice=forced if as_json else "auto",  # "auto" lets the model decide
+        tool_choice="auto",  # the model decides whether to search
     )  # end of the request
     message = response.choices[0].message  # the model's reply
     if not message.tool_calls:  # the model did not ask for a search
-        return "[No search used]\n" + message.content  # return its direct answer, labelled
+        if as_json:  # JSON answers need web sources, so search anyway
+            return answer(question, as_json=True)
+        return "[No search used]\n" + message.content
 
     args = json.loads(message.tool_calls[0].function.arguments)  # read the query and time range
     tbs = TIME_FILTERS.get(args.get("time_range"))  # "any" is not listed, so it gives None
